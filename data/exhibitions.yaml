@@ -9,14 +9,14 @@
 - year: "2026"
   venue: International Congress of Mathematics
   title: Elliptic Curves
-  detail: "Art Exhibition at the Fields Medal Ceremony, Philadelphia PA. August (to appear)"
+  detail: "Art Exhibition at the Fields Medal Ceremony, Philadelphia PA. July"
   venueUrl: https://www.icm2026.org
   url: https://stevejtrettel.site/exhibitions/icm-elliptic-curves-2026/
 
 - year: "2026"
   venue: International Congress of Mathematics
   title: Warped Realities
-  detail: "Art Exhibition at the Fields Medal Ceremony, Philadelphia PA. August (to appear)"
+  detail: "Art Exhibition at the Fields Medal Ceremony, Philadelphia PA. July"
   venueUrl: https://www.icm2026.org
   url: https://stevejtrettel.site/exhibitions/icm-warped-realities-2026/
 
@@ -119,11 +119,11 @@
   venueUrl: https://www.chaffey.edu/wignall/
   url: https://stevejtrettel.site/exhibitions/wignall-3d-space-2024/
 
-# — Temporarily hidden; uncomment to restore —
-# - year: "2024"
-#   venue: MAA Golden Section
-#   title: Gyroid, and Many Paths to the Beach
-#   venueUrl: https://www.golden.maa.org/
+- year: "2024"
+  venue: MAA Golden Section
+  title: Gyroid, and Many Paths to the Beach
+  venueUrl: https://www.golden.maa.org/
+  url: https://stevejtrettel.site/exhibitions/maa-golden-section-2024/
 
 - year: "2024"
   venue: Joint Mathematics Meeting
@@ -132,23 +132,23 @@
   url: https://stevejtrettel.site/exhibitions/jmm-2024/
 
 - year: "2023"
-  venue: "CNRS La preuve par l'image Competition"
-  title: Bleu Hyperbolique
-  detail: First Prize Award
-  venueUrl: https://www.concours-preuve-image.fr/
-  url: https://stevejtrettel.site/exhibitions/cnrs-preuve-par-limage-2023/
-
-- year: "2023"
   venue: Joint Mathematics Meeting
   title: The Geometry of Knot Complements
   venueUrl: https://jointmathematicsmeetings.org/jmm
   url: https://stevejtrettel.site/exhibitions/jmm-2023/
 
-# — Temporarily hidden; uncomment to restore —
-# - year: "2022"
-#   venue: MAA Golden Section
-#   title: The Geometry of Knot Complements
-#   venueUrl: https://www.golden.maa.org/
+- year: "2022"
+  venue: "CNRS La preuve par l'image Competition"
+  title: Bleu Hyperbolique
+  detail: First Prize Award
+  venueUrl: https://www.concours-preuve-image.fr/
+  url: https://stevejtrettel.site/exhibitions/cnrs-preuve-par-limage-2022/
+
+- year: "2022"
+  venue: MAA Golden Section
+  title: The Geometry of Knot Complements
+  venueUrl: https://www.golden.maa.org/
+  url: https://stevejtrettel.site/exhibitions/maa-golden-section-2022/
 
 - year: "2020"
   venue: Gaukurinn, Reykjavik
