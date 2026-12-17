@@ -7,17 +7,37 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const TEMPLATE_DIR = path.join(ROOT, 'templates');
 const OUTPUT_DIR = path.join(ROOT, 'output');
 
-// Collaborator slug → display name mapping
-const collaboratorsPath = path.join(ROOT, '..', 'Websites', 'sjtSite', 'src', 'data', 'collaborators.json');
+// Collaborator slug → display name mapping. The site repo owns this data; the
+// CV reads it so the two never disagree. Two candidate locations because this
+// repo is checked out in two places: standalone (~/Writing/cv, so the site is
+// two levels up) and as the site's own submodule at src/data/cv, where the
+// file sits in the parent directory.
+const collaboratorCandidates = [
+  path.join(ROOT, '..', '..', 'Websites', 'sjtSite', 'src', 'data', 'collaborators.json'),
+  path.join(ROOT, '..', 'collaborators.json'),
+];
+
 let collaborators = {};
-if (fs.existsSync(collaboratorsPath)) {
-  collaborators = JSON.parse(fs.readFileSync(collaboratorsPath, 'utf8'));
+let collaboratorSource = null;
+for (const candidate of collaboratorCandidates) {
+  if (fs.existsSync(candidate)) {
+    collaborators = JSON.parse(fs.readFileSync(candidate, 'utf8'));
+    collaboratorSource = candidate;
+    break;
+  }
 }
 
-// Also check for a local copy
+// A local collaborators.json layers on top for anyone the site doesn't know
+// about. It MERGES rather than replaces: replacing meant a single local entry
+// silently discarded every other name, leaving them to the title-cased-slug
+// fallback below ("Rémi Coulon" → "Remi Coulon", "Diaaeldin Taha" → "Dia Taha").
 const localCollabPath = path.join(ROOT, 'collaborators.json');
 if (fs.existsSync(localCollabPath)) {
-  collaborators = JSON.parse(fs.readFileSync(localCollabPath, 'utf8'));
+  collaborators = { ...collaborators, ...JSON.parse(fs.readFileSync(localCollabPath, 'utf8')) };
+}
+
+if (!collaboratorSource) {
+  console.warn('[cv] No shared collaborators.json found; names will fall back to their slugs.');
 }
 
 function slugToName(slug) {
